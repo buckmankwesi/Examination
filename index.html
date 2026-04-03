@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream House</title>
+    <script src="aframe.min.js"></script>
+    <script src="extras.js"></script>
+</head>
+<body>
+
+<a-scene fog="type: linear; color: #b9d8f0; near: 150; far: 400">
+
+  <a-assets timeout="15000">
+    <img id="sky"   src="clear-sunny-sky.jpg">
+    <img id="grass" src="grass.jpg">
+    <a-asset-item id="villa" src="./villa_de_plage/scene.gltf"></a-asset-item>
+  </a-assets>
+
+  <!-- SKY -->
+  <a-sky src="#sky"></a-sky>
+
+  <!-- GROUND -->
+  <a-plane src="#grass"
+    position="-15 -10 10"
+    rotation="-90 0 0"
+    width="400" height="400"
+    material="repeat: 20 20">
+  </a-plane>
+
+  <!-- MAIN VILLA (unchanged) -->
+  <a-entity gltf-model="#villa" position="0 0 0" scale="7 7 7"></a-entity>
+
+  <!-- CAMERA — WASD walk + mouse look, starts in front of villa -->
+  <a-entity id="player"
+    position="20 5 80"
+    wasd-controls="acceleration: 30"
+    look-controls="pointerLockEnabled: true">
+    <a-camera look-controls="enabled: false"></a-camera>
+  </a-entity>
+
+  <!-- Ceiling/roof shadow plane (original) -->
+  <a-box color="black"
+    position="36.34712 40.16957 -0.32674"
+    height="0.2" depth="100" width="100"
+    scale="0.88 1 0.64"
+    opacity="0.90">
+  </a-box>
+
+  <!-- OCEAN (original) -->
+  <a-ocean width="150" depth="230" density="200"
+    amplitude="1" amplitudeVariance="5"
+    position="13 -0.2 71.50507" scale="0.2 0.2 0.2">
+  </a-ocean>
+
+  <!-- ═══════════════════════════════════════
+       DRIVEWAY
+  ═══════════════════════════════════════ -->
+  <a-plane position="20 -9.9 90"
+    rotation="-90 0 0" width="18" height="30"
+    material="color:#c4b49a">
+  </a-plane>
+
+  <!-- ═══════════════════════════════════════
+       GATE PILLARS at driveway entrance
+  ═══════════════════════════════════════ -->
+  <a-cylinder position="10 -5 103" radius="1" height="10" material="color:#f0ede4"></a-cylinder>
+  <a-box      position="10 0 103"  width="2.5" height="2.5" depth="2.5" material="color:#c9a84c"></a-box>
+  <a-cylinder position="30 -5 103" radius="1" height="10" material="color:#f0ede4"></a-cylinder>
+  <a-box      position="30 0 103"  width="2.5" height="2.5" depth="2.5" material="color:#c9a84c"></a-box>
+  <!-- Gate bar -->
+  <a-box position="20 0 103" width="18" height="0.5" depth="0.5" material="color:#c9a84c"></a-box>
+
+  <!-- ═══════════════════════════════════════
+       DRIVEWAY LAMP POSTS (4 pairs)
+  ═══════════════════════════════════════ -->
+  <!-- Left side -->
+  <a-cylinder position="11 -7 82" radius="0.25" height="7" material="color:#888"></a-cylinder>
+  <a-sphere   position="11 -3 82" radius="0.5" material="color:#fffde7" emissive="#fffde7" emissive-intensity="3"></a-sphere>
+  <a-cylinder position="11 -7 90" radius="0.25" height="7" material="color:#888"></a-cylinder>
+  <a-sphere   position="11 -3 90" radius="0.5" material="color:#fffde7" emissive="#fffde7" emissive-intensity="3"></a-sphere>
+  <a-cylinder position="11 -7 98" radius="0.25" height="7" material="color:#888"></a-cylinder>
+  <a-sphere   position="11 -3 98" radius="0.5" material="color:#fffde7" emissive="#fffde7" emissive-intensity="3"></a-sphere>
+  <!-- Right side -->
+  <a-cylinder position="29 -7 82" radius="0.25" height="7" material="color:#888"></a-cylinder>
+  <a-sphere   position="29 -3 82" radius="0.5" material="color:#fffde7" emissive="#fffde7" emissive-intensity="3"></a-sphere>
+  <a-cylinder position="29 -7 90" radius="0.25" height="7" material="color:#888"></a-cylinder>
+  <a-sphere   position="29 -3 90" radius="0.5" material="color:#fffde7" emissive="#fffde7" emissive-intensity="3"></a-sphere>
+  <a-cylinder position="29 -7 98" radius="0.25" height="7" material="color:#888"></a-cylinder>
+  <a-sphere   position="29 -3 98" radius="0.5" material="color:#fffde7" emissive="#fffde7" emissive-intensity="3"></a-sphere>
+
+  <!-- ═══════════════════════════════════════
+       GARDEN TREES (trunk + canopy)
+  ═══════════════════════════════════════ -->
+  <!-- Left garden row -->
+  <a-cylinder position="-18 -5 10" radius="1" height="12" material="color:#5D4037"></a-cylinder>
+  <a-sphere   position="-18  4 10" radius="8"  material="color:#2E7D32"></a-sphere>
+  <a-cylinder position="-18 -5 30" radius="1" height="12" material="color:#5D4037"></a-cylinder>
+  <a-sphere   position="-18  4 30" radius="8"  material="color:#388E3C"></a-sphere>
+  <a-cylinder position="-18 -5 50" radius="1" height="12" material="color:#5D4037"></a-cylinder>
+  <a-sphere   position="-18  4 50" radius="8"  material="color:#1B5E20"></a-sphere>
+  <!-- Right garden row -->
+  <a-cylinder position="60 -5 10" radius="1" height="12" material="color:#5D4037"></a-cylinder>
+  <a-sphere   position="60  4 10" radius="8"  material="color:#2E7D32"></a-sphere>
+  <a-cylinder position="60 -5 30" radius="1" height="12" material="color:#5D4037"></a-cylinder>
+  <a-sphere   position="60  4 30" radius="8"  material="color:#388E3C"></a-sphere>
+  <a-cylinder position="60 -5 50" radius="1" height="12" material="color:#5D4037"></a-cylinder>
+  <a-sphere   position="60  4 50" radius="8"  material="color:#1B5E20"></a-sphere>
+  <!-- Back trees -->
+  <a-cylinder position="-10 -5 -30" radius="1" height="14" material="color:#5D4037"></a-cylinder>
+  <a-sphere   position="-10  5 -30" radius="9"  material="color:#33691E"></a-sphere>
+  <a-cylinder position=" 50 -5 -30" radius="1" height="14" material="color:#5D4037"></a-cylinder>
+  <a-sphere   position=" 50  5 -30" radius="9"  material="color:#33691E"></a-sphere>
+
+  <!-- ═══════════════════════════════════════
+       GARDEN HEDGES (long flat boxes)
+  ═══════════════════════════════════════ -->
+  <!-- Left hedge -->
+  <a-box position="-15 -8 30" width="2" height="4" depth="80" material="color:#2d6a2d"></a-box>
+  <!-- Right hedge -->
+  <a-box position=" 55 -8 30" width="2" height="4" depth="80" material="color:#2d6a2d"></a-box>
+  <!-- Back hedge -->
+  <a-box position="20 -8 -35" width="75" height="4" depth="2" material="color:#2d6a2d"></a-box>
+  <!-- Front hedge (sides of gate) -->
+  <a-box position="-2  -8 103" width="26" height="4" depth="2" material="color:#2d6a2d"></a-box>
+  <a-box position="42  -8 103" width="26" height="4" depth="2" material="color:#2d6a2d"></a-box>
+
+  <!-- ═══════════════════════════════════════
+       POOL AREA (beside villa)
+  ═══════════════════════════════════════ -->
+  <!-- Pool deck (stone-coloured plane) -->
+  <a-plane position="22 -9.8 30"
+    rotation="-90 0 0" width="28" height="20"
+    material="color:#d6cfc4">
+  </a-plane>
+  <!-- Pool water -->
+  <a-plane position="22 -9.7 28"
+    rotation="-90 0 0" width="18" height="14"
+    material="color:#29b6f6; opacity:0.85; transparent:true">
+  </a-plane>
+  <!-- Pool rim walls -->
+  <a-box position="22 -8.8 21"  width="20" height="0.8" depth="0.5" material="color:#e0ddd5"></a-box>
+  <a-box position="22 -8.8 35"  width="20" height="0.8" depth="0.5" material="color:#e0ddd5"></a-box>
+  <a-box position="12 -8.8 28"  width="0.5" height="0.8" depth="14" material="color:#e0ddd5"></a-box>
+  <a-box position="32 -8.8 28"  width="0.5" height="0.8" depth="14" material="color:#e0ddd5"></a-box>
+
+  <!-- Pool lounge chairs (simple primitive version) -->
+  <!-- Chair 1 -->
+  <a-box position="8 -9.4 26"  width="4" height="0.3" depth="8" material="color:#f5deb3" rotation="0 0 10"></a-box>
+  <a-box position="8 -9.4 26"  width="4" height="0.3" depth="1" material="color:#c8a876" rotation="10 0 0"></a-box>
+  <!-- Chair 2 -->
+  <a-box position="8 -9.4 32"  width="4" height="0.3" depth="8" material="color:#f5deb3" rotation="0 0 10"></a-box>
+  <!-- Chair 3 -->
+  <a-box position="36 -9.4 26" width="4" height="0.3" depth="8" material="color:#f5deb3" rotation="0 0 -10"></a-box>
+  <!-- Chair 4 -->
+  <a-box position="36 -9.4 32" width="4" height="0.3" depth="8" material="color:#f5deb3" rotation="0 0 -10"></a-box>
+
+  <!-- Poolside table (small round) -->
+  <a-cylinder position="22 -9.2 26" radius="1.5" height="0.3" material="color:#ffffff"></a-cylinder>
+  <a-cylinder position="22 -9.8 26" radius="0.2" height="1.2" material="color:#aaa"></a-cylinder>
+
+  <!-- Pool umbrella (cone + pole) -->
+  <a-cone     position="22 -6 26" radius-bottom="5" radius-top="0.2" height="3" material="color:#e74c3c" opacity="0.9"></a-cone>
+  <a-cylinder position="22 -8 26" radius="0.15" height="6" material="color:#bbb"></a-cylinder>
+
+  <!-- ═══════════════════════════════════════
+       GARDEN FLOWER BEDS
+  ═══════════════════════════════════════ -->
+  <!-- Left flower bed -->
+  <a-box position="-12 -9.5 55" width="6" height="0.5" depth="6" material="color:#8B4513"></a-box>
+  <a-sphere position="-12 -8.5 54" radius="1.2" material="color:#e91e63"></a-sphere>
+  <a-sphere position="-11 -8.5 56" radius="1"   material="color:#ff9800"></a-sphere>
+  <a-sphere position="-13 -8.5 56" radius="1"   material="color:#ffeb3b"></a-sphere>
+  <a-cylinder position="-12 -9.2 54" radius="0.1" height="1.5" material="color:#4caf50"></a-cylinder>
+  <a-cylinder position="-11 -9.2 56" radius="0.1" height="1.3" material="color:#4caf50"></a-cylinder>
+  <a-cylinder position="-13 -9.2 56" radius="0.1" height="1.4" material="color:#4caf50"></a-cylinder>
+  <!-- Right flower bed -->
+  <a-box position="52 -9.5 55" width="6" height="0.5" depth="6" material="color:#8B4513"></a-box>
+  <a-sphere position="52 -8.5 54" radius="1.2" material="color:#9c27b0"></a-sphere>
+  <a-sphere position="53 -8.5 56" radius="1"   material="color:#e91e63"></a-sphere>
+  <a-sphere position="51 -8.5 56" radius="1"   material="color:#ff9800"></a-sphere>
+  <a-cylinder position="52 -9.2 54" radius="0.1" height="1.5" material="color:#4caf50"></a-cylinder>
+  <a-cylinder position="53 -9.2 56" radius="0.1" height="1.3" material="color:#4caf50"></a-cylinder>
+  <a-cylinder position="51 -9.2 56" radius="0.1" height="1.4" material="color:#4caf50"></a-cylinder>
+
+  <!-- ═══════════════════════════════════════
+       FOUNTAIN near entrance
+  ═══════════════════════════════════════ -->
+  <a-cylinder position="20 -9 68" radius="4"   height="1"    material="color:#d6d0c8"></a-cylinder>
+  <a-cylinder position="20 -9 68" radius="2"   height="1.5"  material="color:#c8c2ba"></a-cylinder>
+  <a-cylinder position="20 -8 68" radius="0.2" height="3"    material="color:#aaa"></a-cylinder>
+  <a-sphere   position="20 -5 68" radius="0.5" material="color:#29b6f6" opacity="0.9"></a-sphere>
+  <!-- Water spray effect (small spheres) -->
+  <a-sphere position="20 -6.5 69" radius="0.2" material="color:#81d4fa" opacity="0.7"></a-sphere>
+  <a-sphere position="19 -6.5 68" radius="0.2" material="color:#81d4fa" opacity="0.7"></a-sphere>
+  <a-sphere position="21 -6.5 68" radius="0.2" material="color:#81d4fa" opacity="0.7"></a-sphere>
+  <a-sphere position="20 -6.5 67" radius="0.2" material="color:#81d4fa" opacity="0.7"></a-sphere>
+
+  <!-- ═══════════════════════════════════════
+       LIGHTING
+  ═══════════════════════════════════════ -->
+  <!-- Ambient -->
+  <a-light type="ambient" color="#fff5e4" intensity="0.45"></a-light>
+  <!-- Sun -->
+  <a-light type="directional" position="50 80 30" color="#fffbe6" intensity="1.2"></a-light>
+
+  <!-- Original interior lights (kept exactly) -->
+  <a-sphere radius="0.5" position="6.152 35.63556 22.366" material="" geometry="">
+    <a-light type="point" intensity="0.9"></a-light>
+  </a-sphere>
+  <a-sphere radius="0.5" position="33.35085 35.35751 22.366" material="" geometry="">
+    <a-light type="point" intensity="0.9"></a-light>
+  </a-sphere>
+  <a-sphere radius="0.5" position="32.57503 0 -53.69421" material="" geometry="">
+    <a-light type="point" intensity="0.9"></a-light>
+  </a-sphere>
+
+  <!-- Outdoor area lights -->
+  <a-light type="point" position="20 2 68"  color="#fff3cd" intensity="0.8" distance="30"></a-light>
+  <a-light type="point" position="22 2 30"  color="#b3e5fc" intensity="0.7" distance="25"></a-light>
+  <a-light type="point" position="20 2 90"  color="#fff3cd" intensity="0.6" distance="20"></a-light>
+
+</a-scene>
+
+<script>
+  // Location HUD
+  const player = document.getElementById('player');
+
+  const hud = document.createElement('div');
+  hud.style.cssText = `
+    position:fixed; top:14px; left:50%; transform:translateX(-50%);
+    background:rgba(0,0,0,0.55); color:#f5d78e;
+    padding:7px 26px; border-radius:20px;
+    font: italic 16px Georgia,serif; z-index:999; pointer-events:none;
+  `;
+  hud.textContent = '🏖️ Villa de Plage';
+  document.body.appendChild(hud);
+
+  const info = document.createElement('div');
+  info.style.cssText = `
+    position:fixed; bottom:14px; left:50%; transform:translateX(-50%);
+    background:rgba(0,0,0,0.55); color:#fff;
+    padding:7px 22px; border-radius:20px;
+    font:13px Georgia,serif; letter-spacing:1px; z-index:999; pointer-events:none;
+  `;
+  info.textContent = 'WASD = Move  |  Mouse = Look  |  Click to lock mouse';
+  document.body.appendChild(info);
+
+  const zones = [
+    { name: '🏠 Villa Entrance',  x: 20, z: 68, r: 14 },
+    { name: '🏊 Pool Area',       x: 22, z: 28, r: 14 },
+    { name: '🌸 Garden — Left',   x:-12, z: 30, r: 12 },
+    { name: '🌸 Garden — Right',  x: 55, z: 30, r: 12 },
+    { name: '🚗 Driveway',        x: 20, z: 90, r: 14 },
+    { name: '🌳 Back Garden',     x: 20, z:-30, r: 14 },
+  ];
+
+  setInterval(() => {
+    const p = player && player.getAttribute('position');
+    if (!p) return;
+    let found = '🏖️ Villa de Plage';
+    for (const z of zones) {
+      if (Math.hypot(p.x - z.x, p.z - z.z) < z.r) { found = z.name; break; }
+    }
+    hud.textContent = found;
+  }, 600);
+</script>
+
+</body>
+</html>
